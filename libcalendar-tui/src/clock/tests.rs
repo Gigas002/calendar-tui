@@ -19,6 +19,13 @@ fn manual_clock_shows_what_it_is_set_to() {
 }
 
 #[test]
+fn manual_clock_advances_across_midnight() {
+    let clock = ManualClock::new(at(18, 23));
+    clock.advance(std::time::Duration::from_secs(3600));
+    assert_eq!(clock.now(), at(19, 0));
+}
+
+#[test]
 fn system_clock_today_is_its_now_date() {
     let clock = SystemClock;
     let (now, today) = (clock.now(), clock.today());

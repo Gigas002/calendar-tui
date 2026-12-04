@@ -64,7 +64,7 @@ Unchanged: [README.md](../README.md).
 - [x] 1.2 `libcalendar-tui`: `date/`, `grid/`, `navigation/` (today given), `clock/`; the
       binary uses it; tests move with the code.
 - [x] 1.3 `calendar-tui-ui`: tokens, atoms, molecules; `theme/` builds a `Palette`.
-- [ ] 1.4 The loop with its ports, `Settings` without screen state, `screens/calendar` as
+- [x] 1.4 The loop with its ports, `Settings` without screen state, `screens/calendar` as
       state + view model + view, `widgets/`; `render/`, `view/` removed. Done when the
       1944 frames are identical.
 - [ ] 1.5 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
@@ -75,4 +75,7 @@ Unchanged: [README.md](../README.md).
 - 1.1 7fd660e.
 - 1.2 1232031: the binary reads `SystemClock` directly until step 1.4.
 - 1.3: the old renderer draws with the `Palette`; the 1944 frames are identical. The
-  atoms and molecules are used from step 1.4.
+  atoms and molecules are used from step 1.4. 6ea7bf7 fixes the gates 2209fbf was
+  committed with (rustfmt, an unused import): their exit status was lost in a pipe.
+- 1.4: the 1944 frames are identical; run in a pseudo-terminal, every view and the
+  selection answer their keys and `q` exits 0.

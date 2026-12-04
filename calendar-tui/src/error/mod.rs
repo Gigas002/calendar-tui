@@ -1,3 +1,5 @@
+//! What can go wrong, each error naming its input.
+
 use std::io;
 
 use thiserror::Error;
@@ -31,3 +33,6 @@ pub enum Error {
         reason: &'static str,
     },
 }
+
+#[cfg(test)]
+mod tests;

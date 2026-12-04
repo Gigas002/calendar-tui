@@ -2,6 +2,7 @@
 //! system's, so tests set the time they need.
 
 use std::cell::RefCell;
+use std::time::Duration;
 
 use jiff::ZonedDateTime;
 
@@ -48,6 +49,20 @@ impl ManualClock {
     /// Sets it to `now`.
     pub fn set(&self, now: ZonedDateTime) {
         *self.now.borrow_mut() = now;
+    }
+
+    /// Moves it on by `by`.
+    ///
+    /// # Panics
+    ///
+    /// When that leaves jiff's range of times (year 9999), which no test needs.
+    pub fn advance(&self, by: Duration) {
+        let next = self
+            .now
+            .borrow()
+            .checked_add(by)
+            .expect("inside jiff's range");
+        self.set(next);
     }
 }
 
