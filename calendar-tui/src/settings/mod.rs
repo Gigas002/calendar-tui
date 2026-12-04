@@ -1,7 +1,8 @@
 use crate::cli::Cli;
 use crate::config::Config;
 use crate::error::Error;
-use crate::theme::{Theme, ThemeColors};
+use calendar_tui_ui::tokens::palette::Palette;
+use crate::theme::Theme;
 use libcalendar_tui::clock::{Clock, SystemClock};
 use libcalendar_tui::date::WeekStart;
 use libcalendar_tui::grid::{MonthGrid, build_year_grids};
@@ -13,7 +14,7 @@ pub struct Settings {
     pub show_week_numbers: bool,
     pub date_format: String,
     pub month_year_format: String,
-    pub colors: ThemeColors,
+    pub colors: Palette,
     pub view: Navigation,
     pub grid: MonthGrid,
     pub year_grids: Vec<MonthGrid>,

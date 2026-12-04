@@ -7,7 +7,7 @@ use ratatui::widgets::{Block, Borders, Paragraph, Widget};
 pub(crate) mod year;
 
 use crate::settings::Settings;
-use crate::theme::ThemeColors;
+use calendar_tui_ui::tokens::palette::Palette;
 use libcalendar_tui::date::{WeekStart, Weekday, naive_from_ymd};
 use libcalendar_tui::grid::{DayCell, MonthGrid};
 use libcalendar_tui::navigation::{Mode, Navigation};
@@ -33,7 +33,7 @@ fn draw_month(frame: &mut Frame, settings: &Settings) {
     frame.render_widget(ratatui::widgets::Clear, area);
     if !settings.colors.background.is_transparent() {
         frame.render_widget(
-            Paragraph::new("").style(settings.colors.background.patch_bg(Style::default())),
+            Paragraph::new("").style(settings.colors.background.bg(Style::default())),
             area,
         );
     }
@@ -80,12 +80,12 @@ fn is_selected(cell: &DayCell, view: &Navigation) -> bool {
     view.selection_mode && cell.in_month && view.selected_day == Some(cell.day)
 }
 
-pub fn style_for_cell(cell: &DayCell, view: &Navigation, colors: &ThemeColors) -> Style {
-    let base = colors.cell_base();
+pub fn style_for_cell(cell: &DayCell, view: &Navigation, colors: &Palette) -> Style {
+    let base = colors.text();
 
     if cell.date == view.today {
         // Today keeps its color when selected; the reversal still shows the selection.
-        let style = colors.today.patch_fg(base).add_modifier(Modifier::BOLD);
+        let style = colors.today.fg(base).add_modifier(Modifier::BOLD);
         return if is_selected(cell, view) {
             style.add_modifier(Modifier::REVERSED)
         } else {
@@ -94,18 +94,18 @@ pub fn style_for_cell(cell: &DayCell, view: &Navigation, colors: &ThemeColors) -
     }
 
     if !cell.in_month {
-        return colors.other_month.patch_fg(base);
+        return colors.other_month.fg(base);
     }
 
     if is_selected(cell, view) {
         return colors
             .selected
-            .patch_fg(base)
+            .fg(base)
             .add_modifier(Modifier::REVERSED);
     }
 
     if matches!(cell.date.weekday(), Weekday::Saturday | Weekday::Sunday) {
-        return colors.weekend.patch_fg(base);
+        return colors.weekend.fg(base);
     }
 
     base
@@ -116,7 +116,7 @@ pub fn style_for_cell(cell: &DayCell, view: &Navigation, colors: &ThemeColors) -
 pub fn day_line(
     cell: &DayCell,
     view: &Navigation,
-    colors: &ThemeColors,
+    colors: &Palette,
     width: usize,
 ) -> Line<'static> {
     let day_str = cell.day.to_string();
@@ -126,10 +126,10 @@ pub fn day_line(
     if cell.date == view.today {
         let pad_style = colors
             .foreground
-            .patch_fg(colors.background.patch_bg(Style::default()));
+            .fg(colors.background.bg(Style::default()));
         let day_style = colors
             .today
-            .patch_fg(colors.background.patch_bg(Style::default()))
+            .fg(colors.background.bg(Style::default()))
             .add_modifier(Modifier::BOLD | Modifier::UNDERLINED);
         return Line::from(vec![
             Span::styled(pad, pad_style),
@@ -143,8 +143,8 @@ pub fn day_line(
     ))
 }
 
-pub(crate) fn block_style(colors: &ThemeColors) -> Style {
-    colors.background.patch_bg(Style::default())
+pub(crate) fn block_style(colors: &Palette) -> Style {
+    colors.background.bg(Style::default())
 }
 
 fn draw_status(frame: &mut Frame, area: Rect, settings: &Settings) {
@@ -160,12 +160,12 @@ fn draw_status(frame: &mut Frame, area: Rect, settings: &Settings) {
             settings
                 .colors
                 .status
-                .patch_fg(settings.colors.background.patch_bg(Style::default())),
+                .fg(settings.colors.background.bg(Style::default())),
         )
         .block(
             Block::default()
                 .borders(Borders::ALL)
-                .border_style(settings.colors.border.patch_fg(Style::default()))
+                .border_style(settings.colors.border.fg(Style::default()))
                 .style(block_style(&settings.colors))
                 .title(" Today "),
         );
@@ -182,13 +182,13 @@ fn draw_header(frame: &mut Frame, area: Rect, settings: &Settings) {
             settings
                 .colors
                 .header
-                .patch_fg(settings.colors.background.patch_bg(Style::default())),
+                .fg(settings.colors.background.bg(Style::default())),
         )
         .alignment(Alignment::Center)
         .block(
             Block::default()
                 .borders(Borders::ALL)
-                .border_style(settings.colors.border.patch_fg(Style::default()))
+                .border_style(settings.colors.border.fg(Style::default()))
                 .style(block_style(&settings.colors)),
         );
     frame.render_widget(widget, area);
@@ -229,7 +229,7 @@ fn draw_weekdays(frame: &mut Frame, area: Rect, settings: &Settings) {
     let style = settings
         .colors
         .foreground
-        .patch_fg(settings.colors.background.patch_bg(Style::default()))
+        .fg(settings.colors.background.bg(Style::default()))
         .add_modifier(Modifier::BOLD);
 
     if let Some(week_area) = columns.week_col {
@@ -249,16 +249,16 @@ fn draw_weekdays(frame: &mut Frame, area: Rect, settings: &Settings) {
     }
 }
 
-fn week_number_style(colors: &ThemeColors) -> Style {
+fn week_number_style(colors: &Palette) -> Style {
     colors
         .foreground
-        .patch_fg(colors.background.patch_bg(Style::default()))
+        .fg(colors.background.bg(Style::default()))
         .add_modifier(Modifier::DIM)
 }
 
 pub(crate) fn render_week_number(
     week: i8,
-    colors: &ThemeColors,
+    colors: &Palette,
     area: Rect,
     buf: &mut ratatui::buffer::Buffer,
 ) {
@@ -289,7 +289,7 @@ pub(crate) fn draw_help(frame: &mut Frame, area: Rect, settings: &Settings) {
             settings
                 .colors
                 .foreground
-                .patch_fg(settings.colors.background.patch_bg(Style::default()))
+                .fg(settings.colors.background.bg(Style::default()))
                 .add_modifier(Modifier::DIM),
         )
         .alignment(Alignment::Center);
@@ -342,7 +342,7 @@ pub(crate) fn row_rects(area: Rect, count: u16) -> Vec<Rect> {
 struct CalendarGrid<'a> {
     grid: &'a MonthGrid,
     view: &'a Navigation,
-    colors: &'a ThemeColors,
+    colors: &'a Palette,
     show_week_numbers: bool,
 }
 
@@ -354,7 +354,7 @@ impl Widget for CalendarGrid<'_> {
 
         let block = Block::default()
             .borders(Borders::ALL)
-            .border_style(self.colors.border.patch_fg(Style::default()))
+            .border_style(self.colors.border.fg(Style::default()))
             .style(block_style(self.colors));
         let inner = block.inner(area);
         block.render(area, buf);
@@ -413,7 +413,7 @@ impl Widget for CalendarGrid<'_> {
 fn render_day_cell(
     cell: &DayCell,
     view: &Navigation,
-    colors: &ThemeColors,
+    colors: &Palette,
     area: Rect,
     buf: &mut ratatui::buffer::Buffer,
 ) {
@@ -421,7 +421,7 @@ fn render_day_cell(
     let line = if cell.date == view.today {
         let mut day_style = colors
             .today
-            .patch_fg(colors.background.patch_bg(Style::default()))
+            .fg(colors.background.bg(Style::default()))
             .add_modifier(Modifier::BOLD | Modifier::UNDERLINED);
         if is_selected(cell, view) {
             day_style = day_style.add_modifier(Modifier::REVERSED);

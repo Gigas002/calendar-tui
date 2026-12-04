@@ -114,7 +114,7 @@ fn style_for_cell_highlights_today_in_adjacent_month() {
     };
     let style = style_for_cell(&cell, &view, &colors);
     assert!(style.add_modifier.contains(Modifier::BOLD));
-    assert_eq!(style.fg, Some(colors.today.to_rgb()));
+    assert_eq!(style.fg, Some(colors.today.to_color()));
 }
 
 #[test]
@@ -129,7 +129,7 @@ fn style_for_cell_uses_weekend_on_saturday() {
         in_month: true,
     };
     let style = style_for_cell(&saturday, &view, &colors);
-    assert_eq!(style.fg, Some(colors.weekend.to_rgb()));
+    assert_eq!(style.fg, Some(colors.weekend.to_color()));
 }
 
 #[test]
@@ -144,7 +144,7 @@ fn style_for_cell_uses_other_month_when_not_today() {
         in_month: false,
     };
     let style = style_for_cell(&cell, &view, &colors);
-    assert_eq!(style.fg, Some(colors.other_month.to_rgb()));
+    assert_eq!(style.fg, Some(colors.other_month.to_color()));
 }
 
 #[test]
@@ -227,7 +227,7 @@ fn today_style_requires_matching_date_not_day_number() {
         in_month: true,
     };
     let style = style_for_cell(&june_18, &settings.view, &settings.colors);
-    assert_ne!(style.fg, Some(settings.colors.today.to_rgb()));
+    assert_ne!(style.fg, Some(settings.colors.today.to_color()));
 
     let may_18 = DayCell {
         date: today,
@@ -235,7 +235,7 @@ fn today_style_requires_matching_date_not_day_number() {
         in_month: true,
     };
     let style = style_for_cell(&may_18, &settings.view, &settings.colors);
-    assert_eq!(style.fg, Some(settings.colors.today.to_rgb()));
+    assert_eq!(style.fg, Some(settings.colors.today.to_color()));
 }
 
 #[test]
@@ -333,7 +333,7 @@ fn selected_today_is_drawn_as_selected() {
         .unwrap();
     assert_eq!(
         cell.fg,
-        settings.colors.today.to_rgb(),
+        settings.colors.today.to_color(),
         "today keeps its color"
     );
 }

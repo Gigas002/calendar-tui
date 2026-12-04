@@ -61,9 +61,9 @@ Unchanged: [README.md](../README.md).
 ### 1. The layered architecture
 
 - [x] 1.1 Dependencies updated, dependabot grouped (7fd660e).
-- [ ] 1.2 `libcalendar-tui`: `date/`, `grid/`, `navigation/` (today given), `clock/`; the
+- [x] 1.2 `libcalendar-tui`: `date/`, `grid/`, `navigation/` (today given), `clock/`; the
       binary uses it; tests move with the code.
-- [ ] 1.3 `calendar-tui-ui`: tokens, atoms, molecules; `theme/` builds a `Palette`.
+- [x] 1.3 `calendar-tui-ui`: tokens, atoms, molecules; `theme/` builds a `Palette`.
 - [ ] 1.4 The loop with its ports, `Settings` without screen state, `screens/calendar` as
       state + view model + view, `widgets/`; `render/`, `view/` removed. Done when the
       1944 frames are identical.
@@ -73,3 +73,6 @@ Unchanged: [README.md](../README.md).
 ## Progress
 
 - 1.1 7fd660e.
+- 1.2 1232031: the binary reads `SystemClock` directly until step 1.4.
+- 1.3: the old renderer draws with the `Palette`; the 1944 frames are identical. The
+  atoms and molecules are used from step 1.4.

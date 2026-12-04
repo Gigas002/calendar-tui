@@ -8,7 +8,7 @@ use crate::render::{
     style_for_cell,
 };
 use crate::settings::Settings;
-use crate::theme::ThemeColors;
+use calendar_tui_ui::tokens::palette::Palette;
 use libcalendar_tui::grid::{DayCell, MAX_WEEK_ROWS, MonthGrid};
 use libcalendar_tui::navigation::{Mode, Navigation};
 
@@ -104,7 +104,7 @@ pub fn draw_year(frame: &mut ratatui::Frame, settings: &Settings) {
     frame.render_widget(ratatui::widgets::Clear, area);
     if !settings.colors.background.is_transparent() {
         frame.render_widget(
-            Paragraph::new("").style(settings.colors.background.patch_bg(Style::default())),
+            Paragraph::new("").style(settings.colors.background.bg(Style::default())),
             area,
         );
     }
@@ -168,7 +168,7 @@ fn draw_year_status_line(frame: &mut ratatui::Frame, area: Rect, settings: &Sett
             settings
                 .colors
                 .status
-                .patch_fg(settings.colors.background.patch_bg(Style::default())),
+                .fg(settings.colors.background.bg(Style::default())),
         )
         .alignment(Alignment::Center);
     frame.render_widget(widget, area);
@@ -189,7 +189,7 @@ fn draw_too_small(frame: &mut ratatui::Frame, area: Rect, settings: &Settings) {
         area.height
     );
     let widget = Paragraph::new(text)
-        .style(settings.colors.cell_base())
+        .style(settings.colors.text())
         .alignment(Alignment::Center)
         .wrap(Wrap { trim: true });
     let [middle] = Layout::vertical([Constraint::Length(3)])
@@ -206,12 +206,12 @@ fn draw_year_status(frame: &mut ratatui::Frame, area: Rect, settings: &Settings)
             settings
                 .colors
                 .status
-                .patch_fg(settings.colors.background.patch_bg(Style::default())),
+                .fg(settings.colors.background.bg(Style::default())),
         )
         .block(
             Block::default()
                 .borders(Borders::ALL)
-                .border_style(settings.colors.border.patch_fg(Style::default()))
+                .border_style(settings.colors.border.fg(Style::default()))
                 .style(block_style(&settings.colors))
                 .title(" Today "),
         );
@@ -226,13 +226,13 @@ fn draw_year_header(frame: &mut ratatui::Frame, area: Rect, settings: &Settings)
             settings
                 .colors
                 .header
-                .patch_fg(settings.colors.background.patch_bg(Style::default())),
+                .fg(settings.colors.background.bg(Style::default())),
         )
         .alignment(Alignment::Center)
         .block(
             Block::default()
                 .borders(Borders::ALL)
-                .border_style(settings.colors.border.patch_fg(Style::default()))
+                .border_style(settings.colors.border.fg(Style::default()))
                 .style(block_style(&settings.colors)),
         );
     frame.render_widget(widget, area);
@@ -241,7 +241,7 @@ fn draw_year_header(frame: &mut ratatui::Frame, area: Rect, settings: &Settings)
 struct YearOverview<'a> {
     grids: &'a [MonthGrid],
     view: &'a Navigation,
-    colors: &'a ThemeColors,
+    colors: &'a Palette,
     layout: YearLayout,
 }
 
@@ -279,7 +279,7 @@ struct MiniMonth<'a> {
     month: i8,
     grid: &'a MonthGrid,
     view: &'a Navigation,
-    colors: &'a ThemeColors,
+    colors: &'a Palette,
     focused: bool,
     layout: YearLayout,
 }
@@ -294,10 +294,10 @@ impl Widget for MiniMonth<'_> {
         let border_style = if self.focused {
             self.colors
                 .selected
-                .patch_fg(Style::default())
+                .fg(Style::default())
                 .add_modifier(Modifier::BOLD)
         } else {
-            self.colors.border.patch_fg(Style::default())
+            self.colors.border.fg(Style::default())
         };
 
         let inner = if self.layout.bordered {
@@ -389,7 +389,7 @@ impl Widget for MiniMonth<'_> {
 fn render_mini_day(
     cell: &DayCell,
     view: &Navigation,
-    colors: &ThemeColors,
+    colors: &Palette,
     area: Rect,
     buf: &mut ratatui::buffer::Buffer,
 ) {
@@ -398,7 +398,7 @@ fn render_mini_day(
     let style = if cell.date == view.today {
         colors
             .today
-            .patch_fg(colors.background.patch_bg(Style::default()))
+            .fg(colors.background.bg(Style::default()))
             .add_modifier(Modifier::BOLD)
     } else {
         style_for_cell(cell, view, colors)
