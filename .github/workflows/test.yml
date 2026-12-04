@@ -32,14 +32,12 @@ jobs:
         run: cargo test --workspace --all-features --verbose
       - name: Run tests (--no-default-features)
         run: cargo test --workspace --no-default-features --verbose
-      - name: Generate coverage report (calendar-tui)
-        run: |
-          cargo llvm-cov --all-features -p calendar-tui --lcov --output-path lcov-calendar-tui.info
-      - name: Upload calendar-tui coverage to Codecov
+      - name: Coverage of the workspace
+        run: scripts/coverage.sh --lcov lcov.info
+      - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
-          files: ./lcov-calendar-tui.info
-          flags: calendar-tui
+          files: ./lcov.info
           name: calendar-tui
           fail_ci_if_error: false
           verbose: true

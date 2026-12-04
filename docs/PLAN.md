@@ -67,7 +67,7 @@ Unchanged: [README.md](../README.md).
 - [x] 1.4 The loop with its ports, `Settings` without screen state, `screens/calendar` as
       state + view model + view, `widgets/`; `render/`, `view/` removed. Done when the
       1944 frames are identical.
-- [ ] 1.5 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
+- [x] 1.5 The template's scripts and the `crates` gate in CI; AGENTS.md's commands; §0's
       Migration pending emptied.
 
 ## Progress
@@ -79,3 +79,6 @@ Unchanged: [README.md](../README.md).
   committed with (rustfmt, an unused import): their exit status was lost in a pipe.
 - 1.4: the 1944 frames are identical; run in a pseudo-terminal, every view and the
   selection answer their keys and `q` exits 0.
+- 1.5: `scripts/gates.sh` passes with the `crates` gate; `stress.sh 20`: 20 x 4 binaries, no
+  failures. Release builds are stripped (`[profile.release]`), as §10 asks; `deploy.yml`
+  already stripped its binary, so the shipped one doesn't change.

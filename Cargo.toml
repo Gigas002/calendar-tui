@@ -36,3 +36,6 @@ tracing-subscriber = { version = "0.3", default-features = false, features = [
 [workspace.lints.rust]
 missing_docs = "warn"
 unsafe_code = "forbid"
+
+[profile.release]
+strip = true
