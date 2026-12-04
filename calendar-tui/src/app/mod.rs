@@ -10,11 +10,12 @@ use ratatui::crossterm::terminal::{
     EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode,
 };
 
-use crate::date::{Date, today_local, until_date_check};
 use crate::error::Error;
 use crate::render;
 use crate::settings::Settings;
-use crate::view::ViewMode;
+use libcalendar_tui::clock::{Clock, SystemClock};
+use libcalendar_tui::date::{Date, until_date_check};
+use libcalendar_tui::navigation::Mode;
 
 struct App {
     running: bool,
@@ -51,17 +52,17 @@ impl App {
             KeyCode::Char('m') => self.set_month_mode(),
             KeyCode::Char('y') => self.set_year_mode(),
             _ => match self.settings.view.mode {
-                ViewMode::Month if self.settings.view.selection_mode => {
+                Mode::Month if self.settings.view.selection_mode => {
                     self.handle_month_selection_key(key);
                 }
-                ViewMode::Month => self.handle_month_navigate_key(key),
-                ViewMode::Year => self.handle_year_navigate_key(key),
+                Mode::Month => self.handle_month_navigate_key(key),
+                Mode::Year => self.handle_year_navigate_key(key),
             },
         }
     }
 
     fn set_month_mode(&mut self) {
-        if self.settings.view.mode == ViewMode::Month {
+        if self.settings.view.mode == Mode::Month {
             return;
         }
         self.settings.view.enter_month_mode();
@@ -69,15 +70,15 @@ impl App {
     }
 
     fn set_year_mode(&mut self) {
-        if self.settings.view.mode == ViewMode::Year {
+        if self.settings.view.mode == Mode::Year {
             return;
         }
-        self.settings.view.set_mode(ViewMode::Year);
+        self.settings.view.set_mode(Mode::Year);
         self.settings.sync_view();
     }
 
     fn back_to_year_view(&mut self) {
-        if self.settings.view.mode == ViewMode::Month {
+        if self.settings.view.mode == Mode::Month {
             self.set_year_mode();
         }
     }
@@ -101,7 +102,7 @@ impl App {
                 self.settings.sync_view();
             }
             KeyCode::Home | KeyCode::Char('t') => {
-                self.settings.view.jump_to_today();
+                self.settings.view.jump_to_today(SystemClock.today());
                 self.settings.sync_view();
             }
             KeyCode::Enter | KeyCode::Char(' ') => {
@@ -143,7 +144,7 @@ impl App {
                 self.settings.view.select_next_week();
             }
             KeyCode::Home | KeyCode::Char('t') => {
-                self.settings.view.jump_to_today();
+                self.settings.view.jump_to_today(SystemClock.today());
                 self.settings.sync_view();
             }
             _ => {}
@@ -167,7 +168,7 @@ impl App {
                 self.settings.sync_view();
             }
             KeyCode::Home | KeyCode::Char('t') => {
-                self.settings.view.jump_to_today();
+                self.settings.view.jump_to_today(SystemClock.today());
                 self.settings.sync_view();
             }
             KeyCode::Enter => {
@@ -270,7 +271,7 @@ pub fn run(settings: Settings) -> Result<(), Error> {
                 _ => {}
             }
         }
-        if app.set_today(today_local()) {
+        if app.set_today(SystemClock.today()) {
             redraw = true;
         }
     }

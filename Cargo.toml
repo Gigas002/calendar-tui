@@ -1,5 +1,5 @@
 [workspace]
-members = ["calendar-tui"]
+members = ["calendar-tui", "libcalendar-tui"]
 resolver = "3"
 
 [workspace.package]
@@ -8,3 +8,30 @@ license = "GPL-3.0-only"
 description = "Interactive terminal calendar"
 repository = "https://github.com/Gigas002/calendar-tui"
 version = "0.2.0"
+
+[workspace.dependencies]
+libcalendar-tui = { path = "libcalendar-tui", version = "0.2.0" }
+clap = { version = "4", features = ["derive"] }
+jiff = { version = "1", default-features = false, features = [
+    "std",
+    "tz-system",
+    "tzdb-zoneinfo",
+] }
+ratatui = { version = "0.30", default-features = false, features = [
+    "crossterm",
+    "std",
+] }
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+thiserror = "2"
+toml = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = [
+    "fmt",
+    "std",
+    "ansi",
+] }
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"

@@ -2,9 +2,9 @@ use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 
-use crate::date::WeekStart;
 use crate::error::Error;
-use crate::view::ViewMode;
+use libcalendar_tui::date::WeekStart;
+use libcalendar_tui::navigation::Mode;
 
 /// The config file as written: every key optional. The getters below supply the defaults, so
 /// `Config::default()` (no file) and an empty file behave the same.
@@ -29,7 +29,7 @@ pub struct Display {
     pub date_format: Option<String>,
     pub month_year_format: Option<String>,
     /// Starting view: `month` or `year` (also toggled with `m` / `y` at runtime).
-    pub default_mode: Option<ViewMode>,
+    pub default_mode: Option<Mode>,
 }
 
 impl Config {
@@ -94,11 +94,11 @@ impl Config {
             .unwrap_or("%B %Y")
     }
 
-    pub fn default_mode(&self) -> ViewMode {
+    pub fn default_mode(&self) -> Mode {
         self.display
             .as_ref()
             .and_then(|d| d.default_mode)
-            .unwrap_or(ViewMode::Year)
+            .unwrap_or(Mode::Year)
     }
 }
 

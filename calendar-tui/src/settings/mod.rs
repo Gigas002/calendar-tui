@@ -1,10 +1,11 @@
-use crate::calendar::{MonthGrid, build_year_grids};
 use crate::cli::Cli;
 use crate::config::Config;
-use crate::date::WeekStart;
 use crate::error::Error;
 use crate::theme::{Theme, ThemeColors};
-use crate::view::{ViewMode, ViewState};
+use libcalendar_tui::clock::{Clock, SystemClock};
+use libcalendar_tui::date::WeekStart;
+use libcalendar_tui::grid::{MonthGrid, build_year_grids};
+use libcalendar_tui::navigation::{Mode, Navigation};
 
 #[derive(Debug, Clone)]
 pub struct Settings {
@@ -13,7 +14,7 @@ pub struct Settings {
     pub date_format: String,
     pub month_year_format: String,
     pub colors: ThemeColors,
-    pub view: ViewState,
+    pub view: Navigation,
     pub grid: MonthGrid,
     pub year_grids: Vec<MonthGrid>,
 }
@@ -22,7 +23,7 @@ impl Settings {
     pub fn resolve(config: &Config, theme: &Theme) -> Result<Self, Error> {
         let colors = theme.resolve()?;
         let week_start = config.week_start();
-        let view = ViewState::new_at_today(config.default_mode());
+        let view = Navigation::new(config.default_mode(), SystemClock.today());
         let grid = MonthGrid::build(view.view_year, view.view_month, week_start);
         let year_grids = build_year_grids(view.view_year, week_start);
 
@@ -56,7 +57,7 @@ impl Settings {
     pub fn sync_view(&mut self) {
         self.view.clamp_selected_day();
         self.refresh_grid();
-        if self.view.mode == ViewMode::Year {
+        if self.view.mode == Mode::Year {
             self.refresh_year_grids();
         }
     }

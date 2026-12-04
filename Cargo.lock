@@ -91,6 +91,7 @@ version = "0.2.0"
 dependencies = [
  "clap",
  "jiff",
+ "libcalendar-tui",
  "ratatui",
  "serde",
  "tempfile",
@@ -461,6 +462,14 @@ name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+
+[[package]]
+name = "libcalendar-tui"
+version = "0.2.0"
+dependencies = [
+ "jiff",
+ "serde",
+]
 
 [[package]]
 name = "libm"

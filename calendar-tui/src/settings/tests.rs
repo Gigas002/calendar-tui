@@ -1,9 +1,9 @@
-use crate::calendar::MonthGrid;
 use crate::config::Config;
-use crate::date::WeekStart;
 use crate::settings::Settings;
 use crate::theme::Theme;
-use crate::view::ViewMode;
+use libcalendar_tui::date::WeekStart;
+use libcalendar_tui::grid::MonthGrid;
+use libcalendar_tui::navigation::Mode;
 
 const EXAMPLE_CONFIG: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -27,7 +27,7 @@ fn settings_from_examples() {
     );
     assert_eq!(settings.grid.week_count(), expected_grid.week_count());
     assert_eq!(settings.date_format, "%a, %d %b %Y");
-    assert_eq!(settings.view.mode, ViewMode::Year);
+    assert_eq!(settings.view.mode, Mode::Year);
 }
 
 #[test]

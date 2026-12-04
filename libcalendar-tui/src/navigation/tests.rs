@@ -1,13 +1,13 @@
-use super::{ViewMode, ViewState};
+use super::{Mode, Navigation};
 
 fn month_view(
     view_year: i16,
     view_month: i8,
     selected_day: Option<i8>,
     selection_mode: bool,
-) -> ViewState {
-    ViewState {
-        mode: ViewMode::Month,
+) -> Navigation {
+    Navigation {
+        mode: Mode::Month,
         view_year,
         view_month,
         focused_month: view_month,
@@ -23,8 +23,8 @@ fn today() -> crate::date::Date {
 }
 
 #[test]
-fn new_at_today_starts_without_selection_mode() {
-    let view = ViewState::new_at_today(ViewMode::Year);
+fn new_starts_at_today_without_selection_mode() {
+    let view = Navigation::new(Mode::Year, today());
     assert_eq!(view.view_year, view.today.year());
     assert_eq!(view.view_month, view.today.month());
     assert!(!view.selection_mode);
@@ -69,7 +69,7 @@ fn prev_year_clamps_jan_31_to_feb() {
 #[test]
 fn jump_to_today_resets_view() {
     let mut view = month_view(2020, 1, None, false);
-    view.jump_to_today();
+    view.jump_to_today(today());
     assert_eq!(view.view_year, view.today.year());
     assert_eq!(view.view_month, view.today.month());
     assert!(!view.selection_mode);
@@ -115,8 +115,8 @@ fn select_next_week_clamps_to_month_end() {
 #[test]
 fn set_mode_year_syncs_focused_month() {
     let mut view = month_view(2026, 5, Some(10), true);
-    view.set_mode(ViewMode::Year);
-    assert_eq!(view.mode, ViewMode::Year);
+    view.set_mode(Mode::Year);
+    assert_eq!(view.mode, Mode::Year);
     assert_eq!(view.focused_month, 5);
     assert!(!view.selection_mode);
     assert_eq!(view.selected_day, None);
@@ -125,25 +125,25 @@ fn set_mode_year_syncs_focused_month() {
 #[test]
 fn enter_month_mode_from_year_focus() {
     let mut view = month_view(2026, 3, None, false);
-    view.set_mode(ViewMode::Year);
+    view.set_mode(Mode::Year);
     view.focused_month = 8;
     view.enter_month_mode();
-    assert_eq!(view.mode, ViewMode::Month);
+    assert_eq!(view.mode, Mode::Month);
     assert_eq!(view.view_month, 8);
 }
 
 #[test]
 fn focus_prev_month_stops_at_january() {
     let mut view = month_view(2026, 1, None, false);
-    view.set_mode(ViewMode::Year);
+    view.set_mode(Mode::Year);
     view.focus_prev_month();
     assert_eq!(view.focused_month, 1);
 }
 
 #[test]
 fn years_stop_at_the_supported_range() {
-    use crate::calendar::MonthGrid;
     use crate::date::{MAX_YEAR, MIN_YEAR, WeekStart};
+    use crate::grid::MonthGrid;
 
     let mut view = month_view(MAX_YEAR, 12, None, false);
     view.next_year();

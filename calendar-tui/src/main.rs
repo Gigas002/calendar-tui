@@ -1,14 +1,14 @@
+//! calendar-tui: an interactive terminal calendar. The command line, config and theme are
+//! resolved here; the calendar itself is libcalendar-tui, drawn by the screens.
+
 mod app;
-mod calendar;
 mod cli;
 mod config;
-mod date;
 mod error;
 mod logger;
 mod render;
 mod settings;
 mod theme;
-mod view;
 
 use std::process::ExitCode;
 

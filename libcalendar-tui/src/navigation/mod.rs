@@ -1,24 +1,42 @@
-mod mode;
+//! Moving through the calendar: which year and month are shown, which month is focused in
+//! the year, which day is selected in the month. "Today" is always given: nothing here
+//! reads the clock.
 
-pub use mode::ViewMode;
+use crate::date::{Date, MAX_YEAR, MIN_YEAR, days_in_month, naive_from_ymd};
 
-use crate::date::{Date, MAX_YEAR, MIN_YEAR, days_in_month, naive_from_ymd, today_local};
+/// How the calendar is shown.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Mode {
+    /// One month, its days large.
+    Month,
+    /// The twelve months of a year.
+    #[default]
+    Year,
+}
 
+/// Where the user is in the calendar.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ViewState {
-    pub mode: ViewMode,
+pub struct Navigation {
+    /// Month or year.
+    pub mode: Mode,
+    /// The year shown.
     pub view_year: i16,
+    /// The month shown in month mode (1–12).
     pub view_month: i8,
     /// Month highlighted in year view (1–12); kept in sync with `view_month` when navigating.
     pub focused_month: i8,
+    /// The day picked in selection mode.
     pub selected_day: Option<i8>,
+    /// Whether keys move a selected day (month mode) instead of the month.
     pub selection_mode: bool,
+    /// Today's date, as last given.
     pub today: Date,
 }
 
-impl ViewState {
-    pub fn new_at_today(mode: ViewMode) -> Self {
-        let today = today_local();
+impl Navigation {
+    /// Starts in `mode` at `today`'s month, nothing selected.
+    pub fn new(mode: Mode, today: Date) -> Self {
         let month = today.month();
         Self {
             mode,
@@ -31,7 +49,9 @@ impl ViewState {
         }
     }
 
-    pub fn set_mode(&mut self, mode: ViewMode) {
+    /// Switches to `mode`, dropping any selection; the focused month and the shown month
+    /// follow each other.
+    pub fn set_mode(&mut self, mode: Mode) {
         if self.mode == mode {
             return;
         }
@@ -39,30 +59,34 @@ impl ViewState {
         self.selected_day = None;
         self.mode = mode;
         match mode {
-            ViewMode::Month => {
+            Mode::Month => {
                 self.view_month = self.focused_month;
             }
-            ViewMode::Year => {
+            Mode::Year => {
                 self.focused_month = self.view_month;
             }
         }
     }
 
+    /// Opens the focused month.
     pub fn enter_month_mode(&mut self) {
         self.view_month = self.focused_month;
-        self.set_mode(ViewMode::Month);
+        self.set_mode(Mode::Month);
     }
 
+    /// Focuses the month before (not past January).
     pub fn focus_prev_month(&mut self) {
         self.focused_month = self.focused_month.saturating_sub(1).max(1);
         self.view_month = self.focused_month;
     }
 
+    /// Focuses the month after (not past December).
     pub fn focus_next_month(&mut self) {
         self.focused_month = (self.focused_month + 1).min(12);
         self.view_month = self.focused_month;
     }
 
+    /// Keeps the selected day inside the shown month.
     pub fn clamp_selected_day(&mut self) {
         let max = days_in_month(self.view_year, self.view_month);
         if let Some(day) = self.selected_day {
@@ -74,8 +98,9 @@ impl ViewState {
         }
     }
 
+    /// Starts selecting (today, or the 1st) or stops; month mode only.
     pub fn toggle_selection_mode(&mut self) {
-        if self.mode != ViewMode::Month {
+        if self.mode != Mode::Month {
             return;
         }
         if self.selection_mode {
@@ -87,6 +112,7 @@ impl ViewState {
         self.selected_day = Some(self.default_select_day());
     }
 
+    /// Selects the day before, within the month.
     pub fn select_prev_day(&mut self) {
         let Some(day) = self.selected_day else {
             return;
@@ -94,6 +120,7 @@ impl ViewState {
         self.selected_day = Some(day.saturating_sub(1).max(1));
     }
 
+    /// Selects the day after, within the month.
     pub fn select_next_day(&mut self) {
         let Some(day) = self.selected_day else {
             return;
@@ -102,40 +129,47 @@ impl ViewState {
         self.selected_day = Some((day + 1).min(max));
     }
 
+    /// Selects the same weekday a week earlier, within the month.
     pub fn select_prev_week(&mut self) {
         self.shift_selected_day(-7);
     }
 
+    /// Selects the same weekday a week later, within the month.
     pub fn select_next_week(&mut self) {
         self.shift_selected_day(7);
     }
 
+    /// Shows the month before.
     pub fn prev_month(&mut self) {
         self.shift_month(-1);
         self.focused_month = self.view_month;
     }
 
+    /// Shows the month after.
     pub fn next_month(&mut self) {
         self.shift_month(1);
         self.focused_month = self.view_month;
     }
 
+    /// Shows the year before (not before [`MIN_YEAR`]).
     pub fn prev_year(&mut self) {
         self.view_year = (self.view_year - 1).max(MIN_YEAR);
         self.clamp_selected_day();
     }
 
+    /// Shows the year after (not after [`MAX_YEAR`]).
     pub fn next_year(&mut self) {
         self.view_year = (self.view_year + 1).min(MAX_YEAR);
         self.clamp_selected_day();
     }
 
-    pub fn jump_to_today(&mut self) {
-        self.today = today_local();
+    /// Moves to `today`'s month (and day, when selecting), which becomes today.
+    pub fn jump_to_today(&mut self, today: Date) {
+        self.today = today;
         self.view_year = self.today.year();
         self.view_month = self.today.month();
         self.focused_month = self.today.month();
-        if self.selection_mode && self.mode == ViewMode::Month {
+        if self.selection_mode && self.mode == Mode::Month {
             self.selected_day = Some(self.today.day());
         } else {
             self.selected_day = None;

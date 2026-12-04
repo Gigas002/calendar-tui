@@ -2,15 +2,15 @@ use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 
 use super::App;
 use crate::config::Config;
-use crate::date::naive_from_ymd;
 use crate::settings::Settings;
 use crate::theme::Theme;
-use crate::view::{ViewMode, ViewState};
+use libcalendar_tui::date::naive_from_ymd;
+use libcalendar_tui::navigation::{Mode, Navigation};
 
 /// An app showing May 2026 in `mode`, with the 18th as today: no clock involved.
-fn app_in(mode: ViewMode) -> App {
+fn app_in(mode: Mode) -> App {
     let mut settings = Settings::resolve(&Config::default(), &Theme::default()).unwrap();
-    settings.view = ViewState {
+    settings.view = Navigation {
         mode,
         view_year: 2026,
         view_month: 5,
@@ -27,14 +27,14 @@ fn press(app: &mut App, code: KeyCode) {
     app.handle_key(KeyEvent::new(code, KeyModifiers::NONE));
 }
 
-fn view(app: &App) -> (ViewMode, i16, i8, i8) {
+fn view(app: &App) -> (Mode, i16, i8, i8) {
     let v = &app.settings.view;
     (v.mode, v.view_year, v.view_month, v.focused_month)
 }
 
 #[test]
 fn q_and_ctrl_c_quit_from_every_mode() {
-    for mode in [ViewMode::Month, ViewMode::Year] {
+    for mode in [Mode::Month, Mode::Year] {
         let mut app = app_in(mode);
         press(&mut app, KeyCode::Char('q'));
         assert!(!app.running);
@@ -51,26 +51,26 @@ fn q_and_ctrl_c_quit_from_every_mode() {
 
 #[test]
 fn m_y_and_esc_switch_views() {
-    let mut app = app_in(ViewMode::Year);
+    let mut app = app_in(Mode::Year);
     press(&mut app, KeyCode::Char('m'));
-    assert_eq!(view(&app).0, ViewMode::Month);
+    assert_eq!(view(&app).0, Mode::Month);
     press(&mut app, KeyCode::Esc);
-    assert_eq!(view(&app).0, ViewMode::Year);
+    assert_eq!(view(&app).0, Mode::Year);
     press(&mut app, KeyCode::Esc);
-    assert_eq!(view(&app).0, ViewMode::Year, "Esc in year view stays");
+    assert_eq!(view(&app).0, Mode::Year, "Esc in year view stays");
     press(&mut app, KeyCode::Char('m'));
     press(&mut app, KeyCode::Char('y'));
-    assert_eq!(view(&app).0, ViewMode::Year);
+    assert_eq!(view(&app).0, Mode::Year);
 }
 
 #[test]
 fn year_view_moves_the_focus_and_opens_months() {
-    let mut app = app_in(ViewMode::Year);
+    let mut app = app_in(Mode::Year);
     press(&mut app, KeyCode::Char('l'));
     press(&mut app, KeyCode::Right);
-    assert_eq!(view(&app), (ViewMode::Year, 2026, 7, 7));
+    assert_eq!(view(&app), (Mode::Year, 2026, 7, 7));
     press(&mut app, KeyCode::Char('h'));
-    assert_eq!(view(&app), (ViewMode::Year, 2026, 6, 6));
+    assert_eq!(view(&app), (Mode::Year, 2026, 6, 6));
     press(&mut app, KeyCode::Char('j'));
     press(&mut app, KeyCode::PageDown);
     assert_eq!(view(&app).1, 2028);
@@ -82,20 +82,20 @@ fn year_view_moves_the_focus_and_opens_months() {
     press(&mut app, KeyCode::PageUp);
     assert_eq!(view(&app).1, 2026);
     press(&mut app, KeyCode::Enter);
-    assert_eq!(view(&app), (ViewMode::Month, 2026, 6, 6));
+    assert_eq!(view(&app), (Mode::Month, 2026, 6, 6));
     assert_eq!((app.settings.grid.year, app.settings.grid.month), (2026, 6));
 }
 
 #[test]
 fn month_view_moves_by_month_and_year_and_back_to_today() {
-    let mut app = app_in(ViewMode::Month);
+    let mut app = app_in(Mode::Month);
     press(&mut app, KeyCode::Char('l'));
     press(&mut app, KeyCode::PageDown);
-    assert_eq!(view(&app), (ViewMode::Month, 2026, 7, 7));
+    assert_eq!(view(&app), (Mode::Month, 2026, 7, 7));
     press(&mut app, KeyCode::Left);
     press(&mut app, KeyCode::PageUp);
     press(&mut app, KeyCode::Char('h'));
-    assert_eq!(view(&app), (ViewMode::Month, 2026, 4, 4));
+    assert_eq!(view(&app), (Mode::Month, 2026, 4, 4));
     press(&mut app, KeyCode::Down);
     assert_eq!(view(&app).1, 2027);
     press(&mut app, KeyCode::Char('k'));
@@ -105,7 +105,7 @@ fn month_view_moves_by_month_and_year_and_back_to_today() {
 
 #[test]
 fn selection_mode_moves_by_day_and_week() {
-    let mut app = app_in(ViewMode::Month);
+    let mut app = app_in(Mode::Month);
     press(&mut app, KeyCode::Char(' '));
     assert!(app.settings.view.selection_mode);
     assert_eq!(app.settings.view.selected_day, Some(18), "starts on today");
@@ -134,7 +134,7 @@ fn selection_mode_moves_by_day_and_week() {
 /// yesterday.
 #[test]
 fn set_today_moves_today_once() {
-    let mut app = app_in(ViewMode::Year);
+    let mut app = app_in(Mode::Year);
     let tomorrow = app.settings.view.today.tomorrow().unwrap();
     assert!(app.set_today(tomorrow));
     assert_eq!(app.settings.view.today, tomorrow);

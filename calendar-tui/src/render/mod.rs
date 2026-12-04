@@ -6,11 +6,11 @@ use ratatui::widgets::{Block, Borders, Paragraph, Widget};
 
 pub(crate) mod year;
 
-use crate::calendar::{DayCell, MonthGrid};
-use crate::date::{WeekStart, Weekday, naive_from_ymd};
 use crate::settings::Settings;
 use crate::theme::ThemeColors;
-use crate::view::{ViewMode, ViewState};
+use libcalendar_tui::date::{WeekStart, Weekday, naive_from_ymd};
+use libcalendar_tui::grid::{DayCell, MonthGrid};
+use libcalendar_tui::navigation::{Mode, Navigation};
 
 const WEEKDAY_LABELS: [&str; 7] = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const WEEK_NUMBER_HEADER: &str = "Wk";
@@ -23,8 +23,8 @@ const HELP_YEAR: &str = "h/l month  j/k year  enter month-view  t today  q quit"
 /// Draw the full calendar screen into `frame`.
 pub fn draw(frame: &mut Frame, settings: &Settings) {
     match settings.view.mode {
-        ViewMode::Month => draw_month(frame, settings),
-        ViewMode::Year => year::draw_year(frame, settings),
+        Mode::Month => draw_month(frame, settings),
+        Mode::Year => year::draw_year(frame, settings),
     }
 }
 
@@ -76,11 +76,11 @@ pub fn weekday_labels(week_start: WeekStart) -> [String; 7] {
 }
 
 /// Whether `cell` is the day picked in selection mode.
-fn is_selected(cell: &DayCell, view: &ViewState) -> bool {
+fn is_selected(cell: &DayCell, view: &Navigation) -> bool {
     view.selection_mode && cell.in_month && view.selected_day == Some(cell.day)
 }
 
-pub fn style_for_cell(cell: &DayCell, view: &ViewState, colors: &ThemeColors) -> Style {
+pub fn style_for_cell(cell: &DayCell, view: &Navigation, colors: &ThemeColors) -> Style {
     let base = colors.cell_base();
 
     if cell.date == view.today {
@@ -115,7 +115,7 @@ pub fn style_for_cell(cell: &DayCell, view: &ViewState, colors: &ThemeColors) ->
 #[cfg(test)]
 pub fn day_line(
     cell: &DayCell,
-    view: &ViewState,
+    view: &Navigation,
     colors: &ThemeColors,
     width: usize,
 ) -> Line<'static> {
@@ -280,9 +280,9 @@ pub(crate) fn render_week_number(
 
 pub(crate) fn draw_help(frame: &mut Frame, area: Rect, settings: &Settings) {
     let help = match settings.view.mode {
-        ViewMode::Year => HELP_YEAR,
-        ViewMode::Month if settings.view.selection_mode => HELP_MONTH_SELECT,
-        ViewMode::Month => HELP_MONTH_NAV,
+        Mode::Year => HELP_YEAR,
+        Mode::Month if settings.view.selection_mode => HELP_MONTH_SELECT,
+        Mode::Month => HELP_MONTH_NAV,
     };
     let widget = Paragraph::new(help)
         .style(
@@ -341,7 +341,7 @@ pub(crate) fn row_rects(area: Rect, count: u16) -> Vec<Rect> {
 
 struct CalendarGrid<'a> {
     grid: &'a MonthGrid,
-    view: &'a ViewState,
+    view: &'a Navigation,
     colors: &'a ThemeColors,
     show_week_numbers: bool,
 }
@@ -412,7 +412,7 @@ impl Widget for CalendarGrid<'_> {
 
 fn render_day_cell(
     cell: &DayCell,
-    view: &ViewState,
+    view: &Navigation,
     colors: &ThemeColors,
     area: Rect,
     buf: &mut ratatui::buffer::Buffer,

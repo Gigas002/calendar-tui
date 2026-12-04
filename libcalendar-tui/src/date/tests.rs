@@ -1,6 +1,6 @@
 use super::{Date, Weekday};
 
-use super::{WeekStart, days_in_month, today_local};
+use super::{WeekStart, days_in_month};
 
 #[test]
 fn days_in_month_common_cases() {
@@ -33,13 +33,6 @@ fn column_for_each_week_start_on_may_2026_first() {
         let col = start.column_for(weekday);
         assert!(col < 7);
     }
-}
-
-#[test]
-fn today_local_is_valid() {
-    let today = today_local();
-    assert!(today.year() >= 2020);
-    assert!(today.month() >= 1 && today.month() <= 12);
 }
 
 #[test]

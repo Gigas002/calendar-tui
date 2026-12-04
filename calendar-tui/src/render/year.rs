@@ -3,14 +3,14 @@ use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, Paragraph, Widget, Wrap};
 
-use crate::calendar::{DayCell, MAX_WEEK_ROWS, MonthGrid};
 use crate::render::{
     MINI_WEEK_COL_WIDTH, block_style, column_rects, render_week_number, split_week_column,
     style_for_cell,
 };
 use crate::settings::Settings;
 use crate::theme::ThemeColors;
-use crate::view::{ViewMode, ViewState};
+use libcalendar_tui::grid::{DayCell, MAX_WEEK_ROWS, MonthGrid};
+use libcalendar_tui::navigation::{Mode, Navigation};
 
 /// Columns a week of days needs to stay readable: two digits and a space per day.
 const DAYS_WIDTH: u16 = 7 * 3;
@@ -240,7 +240,7 @@ fn draw_year_header(frame: &mut ratatui::Frame, area: Rect, settings: &Settings)
 
 struct YearOverview<'a> {
     grids: &'a [MonthGrid],
-    view: &'a ViewState,
+    view: &'a Navigation,
     colors: &'a ThemeColors,
     layout: YearLayout,
 }
@@ -278,7 +278,7 @@ impl Widget for YearOverview<'_> {
 struct MiniMonth<'a> {
     month: i8,
     grid: &'a MonthGrid,
-    view: &'a ViewState,
+    view: &'a Navigation,
     colors: &'a ThemeColors,
     focused: bool,
     layout: YearLayout,
@@ -333,8 +333,8 @@ impl Widget for MiniMonth<'_> {
             return;
         }
 
-        let year_view = ViewState {
-            mode: ViewMode::Year,
+        let year_view = Navigation {
+            mode: Mode::Year,
             view_year: self.view.view_year,
             view_month: self.month,
             focused_month: self.month,
@@ -388,7 +388,7 @@ impl Widget for MiniMonth<'_> {
 
 fn render_mini_day(
     cell: &DayCell,
-    view: &ViewState,
+    view: &Navigation,
     colors: &ThemeColors,
     area: Rect,
     buf: &mut ratatui::buffer::Buffer,

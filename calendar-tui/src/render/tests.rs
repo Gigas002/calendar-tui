@@ -5,12 +5,12 @@ use ratatui::style::Modifier;
 use ratatui::layout::Rect;
 
 use super::{column_rects, day_line, draw, row_rects, style_for_cell, weekday_labels};
-use crate::calendar::MAX_WEEK_ROWS;
-use crate::calendar::{DayCell, MonthGrid, build_year_grids};
-use crate::date::{Date, WeekStart, naive_from_ymd};
 use crate::settings::Settings;
 use crate::theme::Theme;
-use crate::view::{ViewMode, ViewState};
+use libcalendar_tui::date::{Date, WeekStart, naive_from_ymd};
+use libcalendar_tui::grid::MAX_WEEK_ROWS;
+use libcalendar_tui::grid::{DayCell, MonthGrid, build_year_grids};
+use libcalendar_tui::navigation::{Mode, Navigation};
 
 fn example_settings_for_view(year: i16, month: i8, today: Date) -> Settings {
     let config: crate::config::Config = toml::from_str(include_str!(concat!(
@@ -27,7 +27,7 @@ fn example_settings_for_view(year: i16, month: i8, today: Date) -> Settings {
     settings.view.view_year = year;
     settings.view.view_month = month;
     settings.view.today = today;
-    settings.view.mode = ViewMode::Month;
+    settings.view.mode = Mode::Month;
     settings.view.focused_month = month;
     settings.view.selected_day = None;
     settings.view.selection_mode = false;
@@ -41,9 +41,9 @@ fn view_state(
     today: Date,
     selected_day: Option<i8>,
     selection_mode: bool,
-) -> ViewState {
-    ViewState {
-        mode: ViewMode::Month,
+) -> Navigation {
+    Navigation {
+        mode: Mode::Month,
         view_year: year,
         view_month: month,
         focused_month: month,
@@ -261,7 +261,7 @@ fn selected_style_only_for_in_month_cells() {
 fn draw_year_renders_all_month_titles() {
     let today = naive_from_ymd(2026, 5, 18).unwrap();
     let mut settings = example_settings_for_view(2026, 5, today);
-    settings.view.mode = ViewMode::Year;
+    settings.view.mode = Mode::Year;
     settings.view.focused_month = 5;
     settings.year_grids = build_year_grids(2026, settings.week_start);
 
@@ -290,7 +290,7 @@ fn unknown_format_directives_render_as_written() {
     let mut settings = example_settings_for_view(2026, 5, today);
     settings.date_format = "%Q %d".to_string();
     settings.month_year_format = "%B %E".to_string();
-    for mode in [ViewMode::Month, ViewMode::Year] {
+    for mode in [Mode::Month, Mode::Year] {
         settings.view.mode = mode;
         let mut terminal = Terminal::new(TestBackend::new(100, 40)).unwrap();
         terminal.draw(|f| draw(f, &settings)).unwrap();
@@ -302,7 +302,7 @@ fn unknown_format_directives_render_as_written() {
             .map(|c| c.symbol())
             .collect();
         assert!(text.contains("%Q 18"), "{mode:?}: status line missing");
-        if mode == ViewMode::Month {
+        if mode == Mode::Month {
             assert!(text.contains("May %E"), "header missing");
         }
     }
@@ -341,7 +341,7 @@ fn selected_today_is_drawn_as_selected() {
 fn year_screen(width: u16, height: u16) -> String {
     let today = naive_from_ymd(2026, 5, 18).unwrap();
     let mut settings = example_settings_for_view(2026, 5, today);
-    settings.view.mode = ViewMode::Year;
+    settings.view.mode = Mode::Year;
     settings.year_grids = build_year_grids(2026, settings.week_start);
     let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
     terminal.draw(|f| draw(f, &settings)).unwrap();
