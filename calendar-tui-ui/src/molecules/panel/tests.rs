@@ -21,7 +21,10 @@ fn a_bordered_panel_shows_its_title_in_the_border() {
     }
     .block(&Palette::default())
     .render(buf.area, &mut buf);
-    assert_eq!(lines(&buf), ["┌ Today ───┐", "│          │", "└──────────┘"]);
+    assert_eq!(
+        lines(&buf),
+        ["┌ Today ───┐", "│          │", "└──────────┘"]
+    );
 }
 
 #[test]

@@ -98,10 +98,7 @@ pub fn style_for_cell(cell: &DayCell, view: &Navigation, colors: &Palette) -> St
     }
 
     if is_selected(cell, view) {
-        return colors
-            .selected
-            .fg(base)
-            .add_modifier(Modifier::REVERSED);
+        return colors.selected.fg(base).add_modifier(Modifier::REVERSED);
     }
 
     if matches!(cell.date.weekday(), Weekday::Saturday | Weekday::Sunday) {
@@ -124,9 +121,7 @@ pub fn day_line(
     let pad = " ".repeat(pad_len);
 
     if cell.date == view.today {
-        let pad_style = colors
-            .foreground
-            .fg(colors.background.bg(Style::default()));
+        let pad_style = colors.foreground.fg(colors.background.bg(Style::default()));
         let day_style = colors
             .today
             .fg(colors.background.bg(Style::default()))

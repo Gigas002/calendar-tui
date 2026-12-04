@@ -41,7 +41,9 @@ impl Day {
     pub fn style(&self, palette: &Palette, large: bool) -> Style {
         let look = self.look;
         if look.today {
-            let mut style = palette.on_surface(palette.today).add_modifier(Modifier::BOLD);
+            let mut style = palette
+                .on_surface(palette.today)
+                .add_modifier(Modifier::BOLD);
             if large {
                 style = style.add_modifier(Modifier::UNDERLINED);
             }

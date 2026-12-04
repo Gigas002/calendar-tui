@@ -56,7 +56,11 @@ fn small_grids_keep_six_rows_and_days_on_the_first_line() {
 
 #[test]
 fn small_grids_draw_nothing_below_six_lines() {
-    assert!(lines(Size::Small, false, 21, SMALL_ROWS - 1).iter().all(String::is_empty));
+    assert!(
+        lines(Size::Small, false, 21, SMALL_ROWS - 1)
+            .iter()
+            .all(String::is_empty)
+    );
 }
 
 #[test]

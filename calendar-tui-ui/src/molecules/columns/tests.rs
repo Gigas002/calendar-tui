@@ -26,5 +26,10 @@ fn the_week_column_takes_a_fixed_width() {
 fn no_week_column_when_hidden_or_without_room() {
     let area = Rect::new(0, 0, 4, 1);
     assert_eq!(split_week_column(area, true, 4).week_col, None);
-    assert_eq!(split_week_column(Rect::new(0, 0, 40, 1), false, 4).days.width, 40);
+    assert_eq!(
+        split_week_column(Rect::new(0, 0, 40, 1), false, 4)
+            .days
+            .width,
+        40
+    );
 }

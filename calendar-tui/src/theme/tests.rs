@@ -1,5 +1,3 @@
-use ratatui::style::Style;
-
 use calendar_tui_ui::tokens::color::Rgba;
 
 use super::Theme;

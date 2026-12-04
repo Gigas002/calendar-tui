@@ -71,14 +71,38 @@ impl Theme {
         };
 
         Ok(Palette {
-            background: color("base.background", base.background.as_deref(), defaults.background)?,
-            foreground: color("base.foreground", base.foreground.as_deref(), defaults.foreground)?,
+            background: color(
+                "base.background",
+                base.background.as_deref(),
+                defaults.background,
+            )?,
+            foreground: color(
+                "base.foreground",
+                base.foreground.as_deref(),
+                defaults.foreground,
+            )?,
             border: color("base.border", base.border.as_deref(), defaults.border)?,
-            header: color("calendar.header", calendar.header.as_deref(), defaults.header)?,
-            status: color("calendar.status", calendar.status.as_deref(), defaults.status)?,
+            header: color(
+                "calendar.header",
+                calendar.header.as_deref(),
+                defaults.header,
+            )?,
+            status: color(
+                "calendar.status",
+                calendar.status.as_deref(),
+                defaults.status,
+            )?,
             today: color("calendar.today", calendar.today.as_deref(), defaults.today)?,
-            selected: color("calendar.selected", calendar.selected.as_deref(), defaults.selected)?,
-            weekend: color("calendar.weekend", calendar.weekend.as_deref(), defaults.weekend)?,
+            selected: color(
+                "calendar.selected",
+                calendar.selected.as_deref(),
+                defaults.selected,
+            )?,
+            weekend: color(
+                "calendar.weekend",
+                calendar.weekend.as_deref(),
+                defaults.weekend,
+            )?,
             other_month: color(
                 "calendar.other_month",
                 calendar.other_month.as_deref(),

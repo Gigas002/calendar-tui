@@ -1,8 +1,8 @@
 use crate::cli::Cli;
 use crate::config::Config;
 use crate::error::Error;
-use calendar_tui_ui::tokens::palette::Palette;
 use crate::theme::Theme;
+use calendar_tui_ui::tokens::palette::Palette;
 use libcalendar_tui::clock::{Clock, SystemClock};
 use libcalendar_tui::date::WeekStart;
 use libcalendar_tui::grid::{MonthGrid, build_year_grids};

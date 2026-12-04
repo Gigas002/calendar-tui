@@ -36,8 +36,18 @@ fn today_is_underlined_only_when_large() {
         today: true,
         ..IN_MONTH
     });
-    assert!(today.style(&p, true).add_modifier.contains(Modifier::UNDERLINED));
-    assert!(!today.style(&p, false).add_modifier.contains(Modifier::UNDERLINED));
+    assert!(
+        today
+            .style(&p, true)
+            .add_modifier
+            .contains(Modifier::UNDERLINED)
+    );
+    assert!(
+        !today
+            .style(&p, false)
+            .add_modifier
+            .contains(Modifier::UNDERLINED)
+    );
 }
 
 /// Space selects today by default, but today's style took precedence over the selection,
@@ -65,7 +75,10 @@ fn neighbouring_days_selection_and_weekends() {
     })
     .style(&p, true);
     assert_eq!(other.fg, Some(p.other_month.to_color()));
-    assert!(!other.add_modifier.contains(Modifier::REVERSED), "only days of the month select");
+    assert!(
+        !other.add_modifier.contains(Modifier::REVERSED),
+        "only days of the month select"
+    );
     let selected = day(Look {
         selected: true,
         weekend: true,
