@@ -2,7 +2,7 @@ use std::path::Path;
 
 use super::Config;
 use crate::theme::{Theme, resolve_path};
-use crate::view::ViewMode;
+use libcalendar_tui::navigation::Mode;
 
 const EXAMPLE_CONFIG: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -20,12 +20,12 @@ fn example_theme_path() -> std::path::PathBuf {
 #[test]
 fn example_config_toml_deserializes() {
     let cfg: Config = toml::from_str(EXAMPLE_CONFIG).expect("example config should parse");
-    assert_eq!(cfg.week_start(), crate::date::WeekStart::Monday);
+    assert_eq!(cfg.week_start(), libcalendar_tui::date::WeekStart::Monday);
     assert!(cfg.show_week_numbers());
     assert_eq!(cfg.theme_name(), "theme.toml");
     assert_eq!(cfg.date_format(), "%a, %d %b %Y");
     assert_eq!(cfg.month_year_format(), "%B %Y");
-    assert_eq!(cfg.default_mode(), ViewMode::Year);
+    assert_eq!(cfg.default_mode(), Mode::Year);
 }
 
 #[test]
@@ -61,7 +61,7 @@ week_start = "sunday"
 "#,
     )
     .unwrap();
-    assert_eq!(cfg.week_start(), crate::date::WeekStart::Sunday);
+    assert_eq!(cfg.week_start(), libcalendar_tui::date::WeekStart::Sunday);
 }
 
 #[test]
@@ -93,7 +93,7 @@ week_start = "monday"
 "#,
     )
     .unwrap();
-    assert_eq!(cfg.default_mode(), ViewMode::Year);
+    assert_eq!(cfg.default_mode(), Mode::Year);
 }
 
 /// A misspelled key used to be ignored, so the setting silently kept its default.
@@ -132,7 +132,10 @@ fn load_from_requires_a_named_file() {
     std::fs::write(&present, "[calendar]\nweek_start = \"sunday\"\n").unwrap();
     for required in [true, false] {
         let config = Config::load_from(&present, required).unwrap();
-        assert_eq!(config.week_start(), crate::date::WeekStart::Sunday);
+        assert_eq!(
+            config.week_start(),
+            libcalendar_tui::date::WeekStart::Sunday
+        );
     }
 }
 

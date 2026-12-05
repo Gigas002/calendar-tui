@@ -1,14 +1,18 @@
+//! calendar-tui: an interactive terminal calendar. The command line, config and theme are
+//! resolved here; the calendar itself is libcalendar-tui, drawn by the screens.
+
 mod app;
-mod calendar;
 mod cli;
 mod config;
-mod date;
 mod error;
 mod logger;
-mod render;
+mod screens;
 mod settings;
+#[cfg(test)]
+mod testing;
 mod theme;
-mod view;
+mod ui;
+mod widgets;
 
 use std::process::ExitCode;
 
@@ -56,10 +60,8 @@ fn main() -> ExitCode {
 
     tracing::debug!(
         week_start = ?settings.week_start,
-        view_mode = ?settings.view.mode,
-        weeks = settings.grid.week_count(),
-        view_month = settings.view.view_month,
-        view_year = settings.view.view_year,
+        default_mode = ?settings.default_mode,
+        show_week_numbers = settings.show_week_numbers,
         "calendar-tui starting"
     );
 
