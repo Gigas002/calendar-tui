@@ -132,3 +132,13 @@ cargo llvm-cov --all-features --summary-only
 #   VmHWM in /proc/<pid>/status
 # year view: capture the pane at 80x24, 80x40, 100x40 and 120x40
 ```
+
+## 9. Audit pass after the architecture refactor (2026-12-07)
+
+Covers what the refactor wrote or moved (calendar-tui-ui, the screens, the loop over its
+ports). calendar-tui reads only its own config and theme; the `expect`s left outside tests
+are on dates kept inside their range and on hex digits checked before parsing. Gates green
+at the three feature levels (124 tests each); `scripts/stress.sh 20`: 20 × 4 binaries,
+0 failures; coverage 92.10 % of lines.
+
+Nothing was found.
