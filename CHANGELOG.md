@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
 ### Changed
+
+- Workspace split into `libcalendar-tui` (core/ports), `calendar-tui-ui` (terminal design system), and the `calendar-tui` binary.
 
 - Dates use `jiff` instead of `chrono`, which is unmaintained (RUSTSEC-2026-0543). Navigation
   now stops at the years -9998 and 9998.
@@ -68,4 +72,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - No event sync, reminders, or per-date notes (planned post-0.1.0).
 
+[Unreleased]: https://github.com/Gigas002/calendar-tui/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Gigas002/calendar-tui/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Gigas002/calendar-tui/releases/tag/v0.1.0
