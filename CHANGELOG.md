@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The crates moved into `crates/`, each in the folder of its name.
+- **Breaking**: `libcalendar-tui` is now `calendar-tui-core` (Rust path
+  `calendar_tui_core`); depend on `calendar-tui-core` instead.
+
 ## [0.2.0] - 2026-12-08
 
 ### Changed
