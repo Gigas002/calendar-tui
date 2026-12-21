@@ -15,7 +15,7 @@ use crate::theme::Theme;
 
 const EXAMPLE_CONFIG: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../examples/config.toml"
+    "/../../examples/config.toml"
 ));
 
 /// The example config's screen on 18 May 2026, in `mode`, after `setup`.

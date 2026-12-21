@@ -8,11 +8,11 @@ use crate::theme::Theme;
 
 const EXAMPLE_CONFIG: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../examples/config.toml"
+    "/../../examples/config.toml"
 ));
 const EXAMPLE_THEME: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../examples/theme.toml"
+    "/../../examples/theme.toml"
 ));
 
 #[test]

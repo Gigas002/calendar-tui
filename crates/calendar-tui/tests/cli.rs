@@ -97,7 +97,7 @@ fn a_bad_theme_color_exits_1_naming_key_and_file() {
 #[test]
 fn the_examples_load() {
     let home = tempfile::tempdir().unwrap();
-    let examples = Path::new(env!("CARGO_MANIFEST_DIR")).join("../examples");
+    let examples = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples");
     let config = examples.join("config.toml");
     let output = run(home.path(), &["--config", config.to_str().unwrap()]);
     // Past config and theme (found next to the config): only the missing terminal stops it.

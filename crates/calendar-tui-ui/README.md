@@ -6,7 +6,7 @@ values (a number, a line of text, a few flags), so it is tested on its own. The 
 (`calendar-tui`) builds its widgets and screens from it.
 
 May depend on: no workspace crate; restricted libraries: `ratatui`
-([docs/CRATES.md](../docs/CRATES.md)).
+([docs/CRATES.md](../../docs/CRATES.md)).
 
 Three levels, each built only from those below it (docs/ARCHITECTURE.md §4.1):
 

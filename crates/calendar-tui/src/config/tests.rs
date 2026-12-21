@@ -6,15 +6,15 @@ use libcalendar_tui::navigation::Mode;
 
 const EXAMPLE_CONFIG: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../examples/config.toml"
+    "/../../examples/config.toml"
 ));
 
 fn example_config_path() -> std::path::PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../examples/config.toml")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/config.toml")
 }
 
 fn example_theme_path() -> std::path::PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../examples/theme.toml")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/theme.toml")
 }
 
 #[test]
