@@ -4,7 +4,7 @@ calendar-tui's calendar, without a terminal: what the calendar is, and how it mo
 binary (`calendar-tui`) reads the config, draws it, and turns keys into the moves here.
 
 May depend on: no workspace crate; restricted libraries: none
-([docs/CRATES.md](../../docs/CRATES.md)).
+([crates/README.md](../README.md)).
 
 | Module | What |
 | ------ | ---- |

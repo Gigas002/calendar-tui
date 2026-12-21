@@ -46,7 +46,7 @@ Unchanged: [README.md](../README.md).
 | calendar-tui | `widgets/` | The month grid, a year view's mini month, the status box |
 | calendar-tui | `app/` | Terminal setup and restore, the screen run in the loop |
 
-**Crate rules**: [CRATES.md](CRATES.md) as agreed; no change.
+**Crate rules**: [CRATES.md](../crates/README.md) as agreed; no change.
 
 **Screens**: one, the calendar, in two modes (month, year) as today; sketches in the README.
 
