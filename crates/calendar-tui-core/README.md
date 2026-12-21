@@ -1,4 +1,4 @@
-# libcalendar-tui
+# calendar-tui-core
 
 calendar-tui's calendar, without a terminal: what the calendar is, and how it moves. The
 binary (`calendar-tui`) reads the config, draws it, and turns keys into the moves here.

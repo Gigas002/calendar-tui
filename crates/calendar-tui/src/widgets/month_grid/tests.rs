@@ -1,7 +1,7 @@
+use calendar_tui_core::date::{WeekStart, naive_from_ymd};
+use calendar_tui_core::grid::MonthGrid;
+use calendar_tui_core::navigation::{Mode, Navigation};
 use calendar_tui_ui::tokens::palette::Palette;
-use libcalendar_tui::date::{WeekStart, naive_from_ymd};
-use libcalendar_tui::grid::MonthGrid;
-use libcalendar_tui::navigation::{Mode, Navigation};
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui::style::Modifier;

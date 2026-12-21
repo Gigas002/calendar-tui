@@ -1,9 +1,9 @@
 //! The settings: the flags, the config and the theme resolved into the values the calendar
 //! runs with. What is on screen is the calendar screen's state, not a setting.
 
+use calendar_tui_core::date::WeekStart;
+use calendar_tui_core::navigation::Mode;
 use calendar_tui_ui::tokens::palette::Palette;
-use libcalendar_tui::date::WeekStart;
-use libcalendar_tui::navigation::Mode;
 
 use crate::cli::Cli;
 use crate::config::Config;

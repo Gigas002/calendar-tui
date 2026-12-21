@@ -1,6 +1,6 @@
+use calendar_tui_core::date::WeekStart;
+use calendar_tui_core::navigation::Mode;
 use calendar_tui_ui::tokens::palette::Palette;
-use libcalendar_tui::date::WeekStart;
-use libcalendar_tui::navigation::Mode;
 
 use crate::config::Config;
 use crate::settings::Settings;

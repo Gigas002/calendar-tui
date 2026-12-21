@@ -4,10 +4,10 @@
 pub mod mini_month;
 pub mod month_grid;
 
+use calendar_tui_core::date::{Date, Weekday};
+use calendar_tui_core::grid::{DayCell, MonthGrid};
 use calendar_tui_ui::atoms::day::{Day, Look};
 use calendar_tui_ui::molecules::day_grid::{DayGrid, Week};
-use libcalendar_tui::date::{Date, Weekday};
-use libcalendar_tui::grid::{DayCell, MonthGrid};
 
 /// `grid` as the design system's day grid: today is `today`, and the day `selected` (of
 /// the grid's month) is selected.

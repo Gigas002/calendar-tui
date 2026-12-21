@@ -10,7 +10,7 @@ onto this repository.
 
 | Crate | Layer | Owns |
 | ----- | ----- | ---- |
-| `libcalendar-tui` | Domain and use cases | The calendar: dates and week starts, month grids, navigation (today given), the `Clock` port; headless |
+| `calendar-tui-core` | Domain and use cases | The calendar: dates and week starts, month grids, navigation (today given), the `Clock` port; headless |
 | `calendar-tui-ui` | Design system | The terminal's look: `tokens/` (colors, the palette), `atoms/`, `molecules/`, from plain values |
 | `calendar-tui` | Frontend | The binary: cli, config, theme file, settings, logger, the loop, screens (state, view model, view) and widgets |
 

@@ -1,8 +1,8 @@
 use std::time::Duration;
 
+use calendar_tui_core::clock::ManualClock;
+use calendar_tui_core::date::{Date, MAX_DATE_CHECK_INTERVAL};
 use jiff::tz::{Offset, TimeZone};
-use libcalendar_tui::clock::ManualClock;
-use libcalendar_tui::date::{Date, MAX_DATE_CHECK_INTERVAL};
 
 use super::input::Key;
 use super::{Flow, Screen, run};

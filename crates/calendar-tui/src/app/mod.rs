@@ -4,7 +4,7 @@
 use std::io::{self, IsTerminal, Stdout, stdout};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use libcalendar_tui::clock::{Clock, SystemClock};
+use calendar_tui_core::clock::{Clock, SystemClock};
 use ratatui::Terminal;
 use ratatui::backend::CrosstermBackend;
 use ratatui::crossterm::ExecutableCommand;

@@ -1,7 +1,7 @@
 //! The calendar screen as plain values, read from its state; drawn by [`super::view`].
 
-use libcalendar_tui::date::{WeekStart, naive_from_ymd};
-use libcalendar_tui::navigation::Mode;
+use calendar_tui_core::date::{WeekStart, naive_from_ymd};
+use calendar_tui_core::navigation::Mode;
 
 use super::CalendarScreen;
 use crate::widgets::mini_month::{self, MONTH_NAMES};

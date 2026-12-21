@@ -10,8 +10,8 @@ pub mod input;
 
 use std::io;
 
-use libcalendar_tui::clock::Clock;
-use libcalendar_tui::date::{Date, until_date_check};
+use calendar_tui_core::clock::Clock;
+use calendar_tui_core::date::{Date, until_date_check};
 
 use input::{Events, Input, Key};
 

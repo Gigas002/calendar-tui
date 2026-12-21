@@ -3,8 +3,8 @@ use std::path::{Path, PathBuf};
 use serde::Deserialize;
 
 use crate::error::Error;
-use libcalendar_tui::date::WeekStart;
-use libcalendar_tui::navigation::Mode;
+use calendar_tui_core::date::WeekStart;
+use calendar_tui_core::navigation::Mode;
 
 /// The config file as written: every key optional. The getters below supply the defaults, so
 /// `Config::default()` (no file) and an empty file behave the same.

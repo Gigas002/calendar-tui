@@ -1,6 +1,6 @@
+use calendar_tui_core::clock::ManualClock;
+use calendar_tui_core::navigation::Mode;
 use jiff::tz::{Offset, TimeZone};
-use libcalendar_tui::clock::ManualClock;
-use libcalendar_tui::navigation::Mode;
 
 use super::screen;
 use crate::config::Config;

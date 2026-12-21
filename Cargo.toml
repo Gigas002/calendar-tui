@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/calendar-tui", "crates/calendar-tui-ui", "crates/libcalendar-tui"]
+members = ["crates/calendar-tui", "crates/calendar-tui-ui", "crates/calendar-tui-core"]
 resolver = "3"
 
 [workspace.package]
@@ -11,7 +11,7 @@ version = "0.2.1"
 
 [workspace.dependencies]
 calendar-tui-ui = { path = "crates/calendar-tui-ui", version = "0.2.1" }
-libcalendar-tui = { path = "crates/libcalendar-tui", version = "0.2.1" }
+calendar-tui-core = { path = "crates/calendar-tui-core", version = "0.2.1" }
 clap = { version = "4", features = ["derive"] }
 jiff = { version = "1", default-features = false, features = [
     "std",

@@ -1,5 +1,5 @@
 [package]
-name = "libcalendar-tui"
+name = "calendar-tui-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

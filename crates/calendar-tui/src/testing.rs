@@ -4,7 +4,7 @@ use std::collections::VecDeque;
 use std::io;
 use std::time::Duration;
 
-use libcalendar_tui::clock::ManualClock;
+use calendar_tui_core::clock::ManualClock;
 
 use crate::ui::input::{Events, Input, Key};
 

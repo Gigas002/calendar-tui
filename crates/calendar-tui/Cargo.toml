@@ -16,7 +16,7 @@ default = []
 
 [dependencies]
 calendar-tui-ui.workspace = true
-libcalendar-tui.workspace = true
+calendar-tui-core.workspace = true
 jiff.workspace = true
 clap.workspace = true
 ratatui.workspace = true

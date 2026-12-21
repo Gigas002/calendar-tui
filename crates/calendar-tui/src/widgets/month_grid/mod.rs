@@ -1,10 +1,10 @@
 //! The month view's grid: the month's weeks in a bordered panel, large.
 
+use calendar_tui_core::grid::MonthGrid;
+use calendar_tui_core::navigation::Navigation;
 use calendar_tui_ui::molecules::day_grid::{DayGrid, Size};
 use calendar_tui_ui::molecules::panel::Panel;
 use calendar_tui_ui::tokens::palette::Palette;
-use libcalendar_tui::grid::MonthGrid;
-use libcalendar_tui::navigation::Navigation;
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 use ratatui::widgets::Widget;

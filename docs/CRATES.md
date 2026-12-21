@@ -21,10 +21,10 @@ flowchart TD
         calendar_tui_ui[calendar-tui-ui]
     end
     subgraph l2 [Domain and use cases]
-        libcalendar_tui[libcalendar-tui]
+        calendar_tui_core[calendar-tui-core]
     end
 
-    calendar_tui --> libcalendar_tui
+    calendar_tui --> calendar_tui_core
     calendar_tui --> calendar_tui_ui
 ```
 
@@ -33,9 +33,9 @@ flowchart TD
 <!-- crates:begin -->
 | Crate | Depends on | Tests also use | Restricted dependencies |
 | ----- | ---------- | -------------- | ----------------------- |
-| `libcalendar-tui` |  |  |  |
+| `calendar-tui-core` |  |  |  |
 | `calendar-tui-ui` |  |  | `ratatui` |
-| `calendar-tui` | `calendar-tui-ui`, `libcalendar-tui` |  | `clap`, `ratatui`, `toml`, `tracing-subscriber` |
+| `calendar-tui` | `calendar-tui-ui`, `calendar-tui-core` |  | `clap`, `ratatui`, `toml`, `tracing-subscriber` |
 <!-- crates:end -->
 
 - **Depends on**: the workspace crates a crate may use; **Tests also use**: the workspace
@@ -55,7 +55,7 @@ flowchart TD
 
 | Crate | Layer | Owns | Never |
 | ----- | ----- | ---- | ----- |
-| `libcalendar-tui` | Domain and use cases | The calendar: dates and week starts, month grids, navigation (today given), the `Clock` port; headless | the terminal |
+| `calendar-tui-core` | Domain and use cases | The calendar: dates and week starts, month grids, navigation (today given), the `Clock` port; headless | the terminal |
 | `calendar-tui-ui` | Design system | The terminal's look: `tokens/` (colors, the palette), `atoms/`, `molecules/`, from plain values | domain types; it never depends on a workspace crate |
 | `calendar-tui` | Frontend | The binary: cli, config, theme file, settings, logger, the loop, screens (state, view model, view) and widgets | calendar rules |
 

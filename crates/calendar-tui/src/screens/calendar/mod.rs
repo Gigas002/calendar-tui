@@ -19,9 +19,9 @@
 //!   h/l month  j/k year  ...  q quit     h/l month  j/k year  enter month-view  ...
 //! ```
 
-use libcalendar_tui::date::Date;
-use libcalendar_tui::grid::{MonthGrid, build_year_grids};
-use libcalendar_tui::navigation::{Mode, Navigation};
+use calendar_tui_core::date::Date;
+use calendar_tui_core::grid::{MonthGrid, build_year_grids};
+use calendar_tui_core::navigation::{Mode, Navigation};
 use ratatui::Frame;
 
 use crate::settings::Settings;

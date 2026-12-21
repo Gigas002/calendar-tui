@@ -2,7 +2,7 @@ use std::path::Path;
 
 use super::Config;
 use crate::theme::{Theme, resolve_path};
-use libcalendar_tui::navigation::Mode;
+use calendar_tui_core::navigation::Mode;
 
 const EXAMPLE_CONFIG: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
@@ -20,7 +20,7 @@ fn example_theme_path() -> std::path::PathBuf {
 #[test]
 fn example_config_toml_deserializes() {
     let cfg: Config = toml::from_str(EXAMPLE_CONFIG).expect("example config should parse");
-    assert_eq!(cfg.week_start(), libcalendar_tui::date::WeekStart::Monday);
+    assert_eq!(cfg.week_start(), calendar_tui_core::date::WeekStart::Monday);
     assert!(cfg.show_week_numbers());
     assert_eq!(cfg.theme_name(), "theme.toml");
     assert_eq!(cfg.date_format(), "%a, %d %b %Y");
@@ -61,7 +61,7 @@ week_start = "sunday"
 "#,
     )
     .unwrap();
-    assert_eq!(cfg.week_start(), libcalendar_tui::date::WeekStart::Sunday);
+    assert_eq!(cfg.week_start(), calendar_tui_core::date::WeekStart::Sunday);
 }
 
 #[test]
@@ -134,7 +134,7 @@ fn load_from_requires_a_named_file() {
         let config = Config::load_from(&present, required).unwrap();
         assert_eq!(
             config.week_start(),
-            libcalendar_tui::date::WeekStart::Sunday
+            calendar_tui_core::date::WeekStart::Sunday
         );
     }
 }

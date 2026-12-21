@@ -1,5 +1,5 @@
 //! calendar-tui: an interactive terminal calendar. The command line, config and theme are
-//! resolved here; the calendar itself is libcalendar-tui, drawn by the screens.
+//! resolved here; the calendar itself is calendar-tui-core, drawn by the screens.
 
 mod app;
 mod cli;

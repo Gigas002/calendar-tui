@@ -1,5 +1,5 @@
-use libcalendar_tui::date::naive_from_ymd;
-use libcalendar_tui::navigation::{Mode, Navigation};
+use calendar_tui_core::date::naive_from_ymd;
+use calendar_tui_core::navigation::{Mode, Navigation};
 
 use super::CalendarScreen;
 use crate::config::Config;
@@ -8,7 +8,7 @@ use crate::theme::Theme;
 use crate::ui::input::Key;
 use crate::ui::{Flow, Screen};
 
-fn today() -> libcalendar_tui::date::Date {
+fn today() -> calendar_tui_core::date::Date {
     naive_from_ymd(2026, 5, 18).unwrap()
 }
 

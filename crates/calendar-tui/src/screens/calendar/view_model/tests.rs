@@ -1,5 +1,5 @@
-use libcalendar_tui::date::{WeekStart, naive_from_ymd};
-use libcalendar_tui::navigation::{Mode, Navigation};
+use calendar_tui_core::date::{WeekStart, naive_from_ymd};
+use calendar_tui_core::navigation::{Mode, Navigation};
 
 use super::{CalendarVm, build, weekday_labels};
 use crate::config::Config;
